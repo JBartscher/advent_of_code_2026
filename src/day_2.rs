@@ -67,7 +67,7 @@ const TRACK: &str = "roygbv";
 // The program groovyyoyo could be rearranged for a total distance of 55.
 // The program roygbvroygbvroygbv could be rearranged for a total distance of 103.
 // Use the Elves' trick to rearrange the instructions in the program. Starting at a red waypoint, what distance would the rearranged program cause the robot to travel?
-// Anser: 
+// Anser:
 
 pub struct DayTwo {}
 pub struct TrainRide {
@@ -92,7 +92,7 @@ impl TrainRide {
         distance
     }
 
-        fn calculate_traveled_optimized(&mut self) -> usize {
+    fn calculate_traveled_optimized(&mut self) -> usize {
         let mut distance: usize = 0;
 
         while self.programm.len() > 0 {
@@ -219,7 +219,7 @@ mod tests {
         assert_eq!(600, long_ride.calculate_traveled_distance());
     }
 
-        #[test]
+    #[test]
     fn test_calculate_traveled_distance_optimized() {
         let mut t1 = TrainRide {
             programm: "rybryb".to_string(),

@@ -5,3 +5,5 @@ edition = "2024"
 
 [dependencies]
 const_format = "0.2.37"
+image = { version = "0.25.10", features = ["png"] }
+regex = "1.12.2"
