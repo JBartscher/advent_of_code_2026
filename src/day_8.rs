@@ -18,12 +18,12 @@ const INPUT_PATH: &str = formatcp!(".{0}input{0}day_8", MAIN_SEPARATOR);
 // On each step N (starting with N=1), find the N letters that start from the Nth letter in the string, and copy those letters in the reverse order to the end of the string.
 // So, step 1 would use just the first letter of the string, step 2 would use the 2 letters starting with the 2nd letter in the string, step 3 would use the 3 letters starting with the 3rd letter in the string, and so on.
 // For example, suppose you had the following situation:
-// 
+//
 // Seed: abcde
 // Password start: 60
 // Password length: 8
 // First, use the algorithm to extend the seed until it is long enough to contain the password. In this diagram, ^ points at the letters that are about to be copied, and v points at where those letters ended up (in reverse order) after that step completed:
-// 
+//
 // Step 1:
 // abcde
 // ^    v

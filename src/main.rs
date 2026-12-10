@@ -28,11 +28,15 @@ fn main() {
     // println!("{}", day_4::DayFour::solve_daily_basic_task());
     // println!("{}", day_4::DayFour::solve_daily_extended_task());
 
-    println!("Day 7");
-    println!("{}", day_7::DaySeven::solve_daily_basic_task());
-    println!("{}", day_7::DaySeven::solve_daily_extended_task());
+    println!("Day 6");
+    println!("{}", day_6::DaySix::solve_daily_basic_task());
+    println!("{}", day_6::DaySix::solve_daily_extended_task());
 
-    println!("Day 8");
-    println!("{}", day_8::DayEight::solve_daily_basic_task());
-    println!("{}", day_8::DayEight::solve_daily_extended_task());
+    // println!("Day 7");
+    // println!("{}", day_7::DaySeven::solve_daily_basic_task());
+    // println!("{}", day_7::DaySeven::solve_daily_extended_task());
+
+    // println!("Day 8");
+    // println!("{}", day_8::DayEight::solve_daily_basic_task());
+    // println!("{}", day_8::DayEight::solve_daily_extended_task());
 }
