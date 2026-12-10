@@ -2,6 +2,7 @@ pub mod day;
 pub mod util;
 
 pub mod day_1;
+pub mod day_10;
 pub mod day_2;
 pub mod day_3;
 pub mod day_4;
@@ -28,9 +29,9 @@ fn main() {
     // println!("{}", day_4::DayFour::solve_daily_basic_task());
     // println!("{}", day_4::DayFour::solve_daily_extended_task());
 
-    println!("Day 6");
-    println!("{}", day_6::DaySix::solve_daily_basic_task());
-    println!("{}", day_6::DaySix::solve_daily_extended_task());
+    // println!("Day 6");
+    // println!("{}", day_6::DaySix::solve_daily_basic_task());
+    // println!("{}", day_6::DaySix::solve_daily_extended_task());
 
     // println!("Day 7");
     // println!("{}", day_7::DaySeven::solve_daily_basic_task());
@@ -39,4 +40,8 @@ fn main() {
     // println!("Day 8");
     // println!("{}", day_8::DayEight::solve_daily_basic_task());
     // println!("{}", day_8::DayEight::solve_daily_extended_task());
+
+    println!("Day 10");
+    println!("{}", day_10::DayTen::solve_daily_basic_task());
+    println!("{}", day_10::DayTen::solve_daily_extended_task());
 }

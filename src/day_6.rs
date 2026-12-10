@@ -231,10 +231,9 @@ fn orient_lamps(
                 if corner_c == corner_a || corner_c == corner_b {
                     continue;
                 }
-                let Some(&corner_d) = corners
-                    .iter()
-                    .find(|&&corner| corner != corner_a && corner != corner_b && corner != corner_c)
-                else {
+                let Some(&corner_d) = corners.iter().find(|&&corner| {
+                    corner != corner_a && corner != corner_b && corner != corner_c
+                }) else {
                     continue;
                 };
 
@@ -258,11 +257,7 @@ fn orient_lamps(
                         y: numerator_y / 2,
                     };
 
-                    if position.x < 0
-                        || position.x > side
-                        || position.y < 0
-                        || position.y > side
-                    {
+                    if position.x < 0 || position.x > side || position.y < 0 || position.y > side {
                         valid = false;
                         break;
                     }
@@ -272,8 +267,7 @@ fn orient_lamps(
 
                 if !valid
                     || standard_positions.len() != lamps.len()
-                    || standard_positions.values().collect::<HashSet<_>>().len()
-                        != lamps.len()
+                    || standard_positions.values().collect::<HashSet<_>>().len() != lamps.len()
                     || standard_positions[&corner_a] != (Position { x: 0, y: 0 })
                     || standard_positions[&corner_b] != (Position { x: side, y: 0 })
                     || standard_positions[&corner_c] != (Position { x: 0, y: side })
@@ -305,14 +299,38 @@ fn orient_lamps(
                 };
 
                 let transforms = [
-                    |position: Position| Position { x: position.x, y: position.y },
-                    |position: Position| Position { x: position.y, y: position.x },
-                    |position: Position| Position { x: -position.x, y: position.y },
-                    |position: Position| Position { x: position.x, y: -position.y },
-                    |position: Position| Position { x: -position.x, y: -position.y },
-                    |position: Position| Position { x: -position.y, y: position.x },
-                    |position: Position| Position { x: position.y, y: -position.x },
-                    |position: Position| Position { x: -position.y, y: -position.x },
+                    |position: Position| Position {
+                        x: position.x,
+                        y: position.y,
+                    },
+                    |position: Position| Position {
+                        x: position.y,
+                        y: position.x,
+                    },
+                    |position: Position| Position {
+                        x: -position.x,
+                        y: position.y,
+                    },
+                    |position: Position| Position {
+                        x: position.x,
+                        y: -position.y,
+                    },
+                    |position: Position| Position {
+                        x: -position.x,
+                        y: -position.y,
+                    },
+                    |position: Position| Position {
+                        x: -position.y,
+                        y: position.x,
+                    },
+                    |position: Position| Position {
+                        x: position.y,
+                        y: -position.x,
+                    },
+                    |position: Position| Position {
+                        x: -position.y,
+                        y: -position.x,
+                    },
                 ];
 
                 for transform in transforms {

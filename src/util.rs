@@ -40,3 +40,35 @@ pub fn read_input_into_string_vec(path: &str) -> Vec<String> {
 
     result
 }
+
+#[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+pub struct Position {
+    pub x: isize,
+    pub y: isize,
+}
+
+const X: Position = Position { x: 1, y: 0 };
+const NEG_X: Position = Position { x: -1, y: 0 };
+const Y: Position = Position { x: 0, y: 1 };
+const NEG_Y: Position = Position { x: 0, y: -1 };
+
+#[derive(Debug, Clone, Eq, Hash, Ord, PartialEq, PartialOrd)]
+pub enum Direction {
+    East,
+    West,
+    South,
+    North,
+}
+
+impl Position {
+    pub fn distance(&self, other: &Position) -> u32 {
+        (self.x.abs_diff(other.x) + self.y.abs_diff(other.y)) as u32
+    }
+
+    pub fn add(&self, other: &Self) -> Self {
+        Self {
+            x: self.x + other.x,
+            y: self.y + other.y,
+        }
+    }
+}
