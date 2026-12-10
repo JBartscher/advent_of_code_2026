@@ -1,54 +1,59 @@
 use const_format::formatcp;
-use std::{fmt::Display, path::MAIN_SEPARATOR, usize};
+use std::{fmt::Display, path::MAIN_SEPARATOR};
 
 use crate::{day, util};
 
-const INPUT_PATH: &str = formatcp!(".{0}input{0}day_4", MAIN_SEPARATOR);
+const INPUT_PATH: &str = formatcp!(".{0}input{0}day_5", MAIN_SEPARATOR);
 
-
-// --- Day 4: Perilous Pier ---
-// The ever-growing train slowly rolls to a stop near an array of shipping containers at the top secret North Pole port. 
-// Although these containers surely hold many useful things, the Elves are specifically looking for a shipment of parabolas.
-// The shipping containers are normally well-organized, but things have fallen into mild disarray due to the recent weather. 
-// Even the barcodes on the shipping containers have been too damaged to read clearly!
-// You'll need to repair the shipping container barcodes before you can track down the parabolas. 
-// You go to make a list of all of the existing barcodes, but one of the Elves seems to have anticipated this situation and has already put together the list (your puzzle input) for you.
-// Each line of text in the list represents a single barcode. Barcodes consist of an ordered list of any of six colors: 
-//
-// red (r), orange (o), yellow (y), green (g), blue (b), and violet (v).
-//
-// However, none of the barcodes are in good condition, and parts of the barcodes can't be read at all; whenever a color can't be determined, a question mark (?) is given instead.
-// For example:
-//
-// rgbrgbrgbr
-// ?rv
-// o??v???y
-// ??bg?v??
-// ??b?????
-// ???
-//
-// Because of the damage, all of the barcodes need to be reprinted. 
-// There is a barcode printer available, but it costs money to use due to a licensing agreement nobody can quite remember.
-//
-// Strangely, the barcode printer charges money per instruction and not based on the length of the barcode being printed. 
-// Each instruction consists of a single color, and once you push "print", it will repeat that list of instructions until it has produced a barcode of the desired length. 
-// (Once a barcode is printed, the printer's memory is cleared automatically, so you can't reuse instructions between barcodes.)
-// So, to produce the barcode rgbrgbrgbr, you could provide the printer with the instructions rgbrgbrgbr, but that would be more expensive than necessary. 
-// Instead, you'll need to give it the shortest sequence of instructions possible.
-// If you provide the printer with merely rgb, then it will repeat that sequence until the correct length is reached, producing exactly the desired output of rgbrgbrgbr (the final gb or any future rgbs are cut off automatically). So, the fewest instructions you could give the barcode printer to produce rgbrgbrgbr is 3.
-// The next barcode, ?rv, contains an illegible color. These colors probably weren't important anyway, so you can have the barcode printer produce any color you like in those positions. 
-// So, while instructions like orv would cause the barcode to produce output matching the two known colors in the correct positions, you can be more efficient; the instructions vr would cost only 2 and produce the barcode vrv (cutting off the next rvrvrvr...), matching all of the known colors in the barcode you're trying to replace.
-// The barcode o??v???y requires a minimum of five instructions to reproduce, such as ovyvo. These instructions would cause the barcode printer to produce ovyvoovy.
-// The barcode ??bg?v?? requires a minimum of four instructions; one way to do this is with bvbg, producing bvbgbvbg.
-// The barcode ??b????? requires a minimum of one instruction, b, which produces bbbbbbbb.
-// The fully-illegible barcode ??? can be replaced by sending the printer any instructions, so the minimum number of required instructions is one (like, for example, r, which would produce rrr).
-// So, in this example, the total number of instructions required to produce every barcode is 16 (3 + 2 + 5 + 4 + 1 + 1).
-// Figure out the fewest number of instructions required to reprint each barcode in the list. What is the total number of required instructions?
+// --- Day 5: Rhythmic Factory ---
+// You leave the mountains of shipping containers and turn the corner to arrive at some kind of large manufacturing facility. 
+// Although the facility produces a vast assortment of useful components, what you're here for today is multiple large tanks of magic smoke.
+// The Elves don't need any help loading the magic smoke onto the train, so you spend a few minutes exploring the interesting machines in the facility. 
+// In one room, a group of Elves is struggling to operate what appears to be a normal microwave.
+// As you approach, you discover that the Elves are just trying to figure out how to input the appropriate cook time for their lunch. 
+// Once you're close enough to read the button labels, you immediately realize the problem: this isn't actually a normal microwave at all. It's a fancy microwave.
+// Fancy microwaves are similar to normal microwaves. They have a screen which can display digits, and they have buttons that let you input the cook time. 
+// However, one important difference is that fancy microwaves have unusual buttons (for optimized product experience ergonomics, apparently).
+// The screen initially displays the value 0. The available buttons (your puzzle input) might be any of the following, where A and B are placeholders for numbers:
+// [A]: When pressed, appends A to the displayed value. (If the displayed value was 0, it is replaced with A instead.)So, if the screen currently shows 0, pushing [3] once would change the value to 3, and pushing it a second time would change the value to 33.
+// [*A]: When pressed, multiplies the displayed value by A. If the screen currently shows 0, pushing [*11] once would leave the value as 0; if the screen currently shows 123, pushing [*11] would change the value to 1353.
+// [/A]: When pressed, divides the displayed value by A, rounded down. If the screen currently shows 118, pushing [/7] would change the value to 16; pushing [/7] again would change the value to 2.
+// [A->B]: When pressed, replaces all instances of A in the displayed value with B. If the screen currently shows 101, pushing [1->8] would change the value to 808. If the screen currently shows 0, pushing [0->8] would change the value to 8.
+// [oct]: When pressed, replaces the displayed value with the digits of its octal representation. If the screen currently shows 123, pushing [oct] would change the value to 173; pushing [oct] a second time would change the value to 255.
+// [bksp]: When pressed, removes the rightmost digit of the displayed value. (If the displayed value only had one digit, the value becomes 0 instead.) If the screen currently shows 26, pushing [bksp] would change the value to 2; pushing [bksp] a second time would change the value to 0, and pushing [bksp] again would leave the value as 0.
+// Rather than call you every time they want to cook something in the microwave, the Elves would like to know every number that they can reach with at most three button presses (starting from the screen displaying 0).
+// For example, suppose the fancy microwave had these buttons:
+// [9] [*9] [/2] [1->9] [oct] [bksp]
+// Starting from 0, you could obtain the following numbers with at most three button presses (where each number is followed by an example method to obtain it):
+//     0: (no buttons pushed)
+//     1: [9][oct][bksp]
+//     2: [9][/2][/2]
+//     4: [9][/2]
+//     5: [9][oct][/2]
+//     8: [9][*9][bksp]
+//     9: [9]
+//     11: [9][oct]
+//     13: [9][oct][oct]
+//     36: [9][/2][*9]
+//     40: [9][*9][/2]
+//     49: [9][9][/2]
+//     81: [9][*9]
+//     89: [9][*9][1->9]
+//     99: [9][9]
+//     119: [9][oct][9]
+//     121: [9][*9][oct]
+//     143: [9][9][oct]
+//     729: [9][*9][*9]
+//     819: [9][*9][9]
+//     891: [9][9][*9]
+//     999: [9][9][9]
+// The sum of all of these numbers (counting each distinct number only once) is 4268.
+// Considering just the buttons on the Elves' fancy microwave, what is the sum of every number reachable in at most three button presses?
 // Answer: 
 
-pub struct DayFour {}
+pub struct DayFive {}
 
-impl day::Day for DayFour {
+impl day::Day for DayFive {
     fn solve_daily_basic_task() -> impl Display {
         let input = util::read_input_into_string_vec(INPUT_PATH);
         0
@@ -60,21 +65,11 @@ impl day::Day for DayFour {
     }
 }
 
-fn shortest_recurring_pattern(s: String) -> String {
-
-    todo!()
-}
 
 #[cfg(test)]
 mod tests {
-    use crate::{day_3::Map, day_4::shortest_recurring_pattern};
-
     #[test]
-    fn test_shortest_recurring_pattern() {
-
-        assert_eq!("rgb".to_string(),shortest_recurring_pattern("rgbrgbrgbr".to_string()));
+    fn test_() {
         // assert_eq!(110, iterations(31));
-        // assert_eq!(137, iterations(4));
-        // assert_eq!(1, iterations(140));
     }
 }
