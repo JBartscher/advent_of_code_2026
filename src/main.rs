@@ -5,7 +5,9 @@ pub mod day_1;
 pub mod day_2;
 pub mod day_3;
 pub mod day_4;
+pub mod day_6;
 pub mod day_7;
+pub mod day_8;
 
 use crate::day::*;
 
@@ -29,4 +31,8 @@ fn main() {
     println!("Day 7");
     println!("{}", day_7::DaySeven::solve_daily_basic_task());
     println!("{}", day_7::DaySeven::solve_daily_extended_task());
+
+    println!("Day 8");
+    println!("{}", day_8::DayEight::solve_daily_basic_task());
+    println!("{}", day_8::DayEight::solve_daily_extended_task());
 }

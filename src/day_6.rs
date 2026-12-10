@@ -3,52 +3,41 @@ use std::{fmt::Display, path::MAIN_SEPARATOR, usize};
 
 use crate::{day, util};
 
-const INPUT_PATH: &str = formatcp!(".{0}input{0}day_4", MAIN_SEPARATOR);
+const INPUT_PATH: &str = formatcp!(".{0}input{0}day_6", MAIN_SEPARATOR);
 
 
-// --- Day 4: Perilous Pier ---
-// The ever-growing train slowly rolls to a stop near an array of shipping containers at the top secret North Pole port. 
-// Although these containers surely hold many useful things, the Elves are specifically looking for a shipment of parabolas.
-// The shipping containers are normally well-organized, but things have fallen into mild disarray due to the recent weather. 
-// Even the barcodes on the shipping containers have been too damaged to read clearly!
-// You'll need to repair the shipping container barcodes before you can track down the parabolas. 
-// You go to make a list of all of the existing barcodes, but one of the Elves seems to have anticipated this situation and has already put together the list (your puzzle input) for you.
-// Each line of text in the list represents a single barcode. Barcodes consist of an ordered list of any of six colors: 
-//
-// red (r), orange (o), yellow (y), green (g), blue (b), and violet (v).
-//
-// However, none of the barcodes are in good condition, and parts of the barcodes can't be read at all; whenever a color can't be determined, a question mark (?) is given instead.
-// For example:
-//
-// rgbrgbrgbr
-// ?rv
-// o??v???y
-// ??bg?v??
-// ??b?????
-// ???
-//
-// Because of the damage, all of the barcodes need to be reprinted. 
-// There is a barcode printer available, but it costs money to use due to a licensing agreement nobody can quite remember.
-//
-// Strangely, the barcode printer charges money per instruction and not based on the length of the barcode being printed. 
-// Each instruction consists of a single color, and once you push "print", it will repeat that list of instructions until it has produced a barcode of the desired length. 
-// (Once a barcode is printed, the printer's memory is cleared automatically, so you can't reuse instructions between barcodes.)
-// So, to produce the barcode rgbrgbrgbr, you could provide the printer with the instructions rgbrgbrgbr, but that would be more expensive than necessary. 
-// Instead, you'll need to give it the shortest sequence of instructions possible.
-// If you provide the printer with merely rgb, then it will repeat that sequence until the correct length is reached, producing exactly the desired output of rgbrgbrgbr (the final gb or any future rgbs are cut off automatically). So, the fewest instructions you could give the barcode printer to produce rgbrgbrgbr is 3.
-// The next barcode, ?rv, contains an illegible color. These colors probably weren't important anyway, so you can have the barcode printer produce any color you like in those positions. 
-// So, while instructions like orv would cause the barcode to produce output matching the two known colors in the correct positions, you can be more efficient; the instructions vr would cost only 2 and produce the barcode vrv (cutting off the next rvrvrvr...), matching all of the known colors in the barcode you're trying to replace.
-// The barcode o??v???y requires a minimum of five instructions to reproduce, such as ovyvo. These instructions would cause the barcode printer to produce ovyvoovy.
-// The barcode ??bg?v?? requires a minimum of four instructions; one way to do this is with bvbg, producing bvbgbvbg.
-// The barcode ??b????? requires a minimum of one instruction, b, which produces bbbbbbbb.
-// The fully-illegible barcode ??? can be replaced by sending the printer any instructions, so the minimum number of required instructions is one (like, for example, r, which would produce rrr).
-// So, in this example, the total number of instructions required to produce every barcode is 16 (3 + 2 + 5 + 4 + 1 + 1).
-// Figure out the fewest number of instructions required to reprint each barcode in the list. What is the total number of required instructions?
+// --- Day 6: Obscured Airfield ---
+// Visibility from the storms is so bad that you don't even notice the towering control tower until you're almost right next to it. 
+// Although there haven't been any planes in or out recently, an entire delivery of pixie dust is still here from one of the last planes that made it in. 
+// Since it's not a very safe substance to handle, the Elves shoo you away while they transfer it to the train.
+// Because no planes are flying, the airfield staff are taking this opportunity to install a completely new airfield lighting system. 
+// The lighting system is a large, square grid of lights; each light is connected to the orthogonally (not diagonally) adjacent lights by wires.
+// There's just one problem: the lighting system is currently all tangled up, and the Elves are having trouble untangling it. 
+// Fortunately, it comes with an instruction manual (your puzzle input) which describes which lights are connected to which other lights.
+// For example, suppose you had the following instruction manual:
+// 7-8
+// 6-9,8
+// 1-4,6
+// 5-7,6,2
+// 9-2,4
+// 3-1
+// 8-3
+// Each line of text contains the ID of a light, a dash, and then a comma-separated list of other light IDs that the first light is connected to. 
+// So, the line 7-8 means "light 7 is connected to light 8", while the line 5-7,6,2 means "light 5 is connected to light 7, light 6, and light 2" (but says nothing about whether lights 7, 6, or 2 are connected with each other). Connections aren't directional; 1-2 means the same thing as 2-1.
+// Visually, the above example unfolds into the following shape:
+// 4--9--2
+// |  |  |
+// 1--6--5
+// |  |  |
+// 3--8--7
+// To begin, the Elves would like to know the ID of the light which is exactly in the middle of the grid. 
+// In the above example, the ID of the light in the middle of the grid is 6.
+// Analyze the wire connections described in the instruction manual. What is the ID of the light which is exactly in the middle of the grid?
 // Answer: 
 
-pub struct DayFour {}
+pub struct DaySix {}
 
-impl day::Day for DayFour {
+impl day::Day for DaySix {
     fn solve_daily_basic_task() -> impl Display {
         let input = util::read_input_into_string_vec(INPUT_PATH);
         0
@@ -60,19 +49,12 @@ impl day::Day for DayFour {
     }
 }
 
-fn shortest_recurring_pattern(s: String) -> String {
-
-    todo!()
-}
 
 #[cfg(test)]
 mod tests {
-    use crate::{day_3::Map, day_4::shortest_recurring_pattern};
-
     #[test]
-    fn test_shortest_recurring_pattern() {
+    fn test_t() {
 
-        assert_eq!("rgb".to_string(),shortest_recurring_pattern("rgbrgbrgbr".to_string()));
         // assert_eq!(110, iterations(31));
         // assert_eq!(137, iterations(4));
         // assert_eq!(1, iterations(140));
