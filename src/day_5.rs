@@ -6,13 +6,13 @@ use crate::{day, util};
 const INPUT_PATH: &str = formatcp!(".{0}input{0}day_5", MAIN_SEPARATOR);
 
 // --- Day 5: Rhythmic Factory ---
-// You leave the mountains of shipping containers and turn the corner to arrive at some kind of large manufacturing facility. 
+// You leave the mountains of shipping containers and turn the corner to arrive at some kind of large manufacturing facility.
 // Although the facility produces a vast assortment of useful components, what you're here for today is multiple large tanks of magic smoke.
-// The Elves don't need any help loading the magic smoke onto the train, so you spend a few minutes exploring the interesting machines in the facility. 
+// The Elves don't need any help loading the magic smoke onto the train, so you spend a few minutes exploring the interesting machines in the facility.
 // In one room, a group of Elves is struggling to operate what appears to be a normal microwave.
-// As you approach, you discover that the Elves are just trying to figure out how to input the appropriate cook time for their lunch. 
+// As you approach, you discover that the Elves are just trying to figure out how to input the appropriate cook time for their lunch.
 // Once you're close enough to read the button labels, you immediately realize the problem: this isn't actually a normal microwave at all. It's a fancy microwave.
-// Fancy microwaves are similar to normal microwaves. They have a screen which can display digits, and they have buttons that let you input the cook time. 
+// Fancy microwaves are similar to normal microwaves. They have a screen which can display digits, and they have buttons that let you input the cook time.
 // However, one important difference is that fancy microwaves have unusual buttons (for optimized product experience ergonomics, apparently).
 // The screen initially displays the value 0. The available buttons (your puzzle input) might be any of the following, where A and B are placeholders for numbers:
 // [A]: When pressed, appends A to the displayed value. (If the displayed value was 0, it is replaced with A instead.)So, if the screen currently shows 0, pushing [3] once would change the value to 3, and pushing it a second time would change the value to 33.
@@ -49,7 +49,7 @@ const INPUT_PATH: &str = formatcp!(".{0}input{0}day_5", MAIN_SEPARATOR);
 //     999: [9][9][9]
 // The sum of all of these numbers (counting each distinct number only once) is 4268.
 // Considering just the buttons on the Elves' fancy microwave, what is the sum of every number reachable in at most three button presses?
-// Answer: 
+// Answer:
 
 pub struct DayFive {}
 
@@ -64,7 +64,6 @@ impl day::Day for DayFive {
         0
     }
 }
-
 
 #[cfg(test)]
 mod tests {

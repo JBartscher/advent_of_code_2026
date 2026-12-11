@@ -7,7 +7,7 @@ const INPUT_PATH: &str = formatcp!(".{0}input{0}day_9", MAIN_SEPARATOR);
 
 //--- Day 9: Peaceful Parlor ---
 // The Elves don't actually need a shipment of anything from this ice cream parlor. They just wanted to stop for ice cream.
-// You all head inside and start to order when the staff there politely inform you that their soft serve machine is currently broken. 
+// You all head inside and start to order when the staff there politely inform you that their soft serve machine is currently broken.
 // Seeing the look of dismay on the Elves' faces, you sigh and ask for a screwdriver.
 // The inside of the machine is a tangled mess of wires. You locate the mainboard and discover that something has damaged most of the traces! The side with all the components seems fine, so you make a quick sketch of the damaged side (your puzzle input).
 // The mainboard uses an unusual design; everything is aligned to a grid. Each position on the grid contains one of the following tiles:
@@ -23,7 +23,7 @@ const INPUT_PATH: &str = formatcp!(".{0}input{0}day_9", MAIN_SEPARATOR);
 // J connects to the tile above it and the tile to the left.
 // Every tile on this side of the mainboard is supposed to be either an obstruction or a trace; you just need to figure out what the damaged traces are supposed to be. Fortunately, if you can figure out the traces, the ice cream parlor has a PCB printer you can use to make a replacement mainboard.
 //
-// You aren't sure why, but on this side of the mainboard, traces always seem to connect in exactly two directions. 
+// You aren't sure why, but on this side of the mainboard, traces always seem to connect in exactly two directions.
 // (There are no T-shaped junctions, for example.) With that knowledge, you should be able to work out what some of the damaged traces must be!
 // For example:
 //      ...#..
@@ -70,9 +70,9 @@ const INPUT_PATH: &str = formatcp!(".{0}input{0}day_9", MAIN_SEPARATOR);
 // 7 takes 7 microseconds to print.
 // L takes 11 microseconds to print.
 // J takes 13 microseconds to print.
-// However, these are only the base print times; to find the actual print time of a tile, you need to multiply the base print time by the tile's position factor. 
+// However, these are only the base print times; to find the actual print time of a tile, you need to multiply the base print time by the tile's position factor.
 // The position factor starts at 1; it goes up by 1 for each tile between this tile and the top edge of the board, and it goes up by 1000 for each tile between this tile and the left edge of the board.
-// So, the print time of a tile in the top-left corner would be multiplied by a position factor of 1 (1 + 0 + 0), whereas the print time of a tile in the bottom-right corner of a board which is 26 tiles tall and 3 tiles wide would be multiplied by a position factor of 2026 (1 + 25 + 2000). 
+// So, the print time of a tile in the top-left corner would be multiplied by a position factor of 1 (1 + 0 + 0), whereas the print time of a tile in the bottom-right corner of a board which is 26 tiles tall and 3 tiles wide would be multiplied by a position factor of 2026 (1 + 25 + 2000).
 // (If that bottom-right tile were a J shape, it would take a total of 26338 microseconds (13 * 2026) to print that one trace.)
 // You can estimate how long the new mainboard will take to print by adding up the print time of all of the traces you know about so far. (Don't add any time for obstructions or for damaged traces that you can't deduce the shape of.) In the above example, counting the undamaged traces and the traces that you can deduce must be a specific shape, the total print time would be 290521 microseconds.
 // This tiny mainboard would take 50104 microseconds to print:
@@ -102,7 +102,7 @@ const INPUT_PATH: &str = formatcp!(".{0}input{0}day_9", MAIN_SEPARATOR);
 // ||||..---7
 // LJLJL----J
 // Deduce the shapes of as many damaged traces as you can on the soft serve machine's mainboard. How many microseconds would it take to print a partially-repaired mainboard with as many traces as you can deduce?
-// Answer: 
+// Answer:
 
 pub struct DayNine {}
 
@@ -117,7 +117,6 @@ impl day::Day for DayNine {
         0
     }
 }
-
 
 #[cfg(test)]
 mod tests {

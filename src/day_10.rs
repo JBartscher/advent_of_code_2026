@@ -77,12 +77,12 @@ const INPUT_PATH: &str = formatcp!(".{0}input{0}day_10", MAIN_SEPARATOR);
 // --- Part Two ---
 // Unfortunately, transmitting the instruction sequences you've proposed would generate too much interference and risk destabilizing the time crystals.
 // There is an alternative that could reduce the amount of transmitted data, but it's experimental and harder to use: broadcast mode.
-// In broadcast mode, you can no longer send instructions to a single robot. Instead, you can only send an instruction to all robots in a group. 
+// In broadcast mode, you can no longer send instructions to a single robot. Instead, you can only send an instruction to all robots in a group.
 // So, if you send a group an instruction to move right, every robot in the group will move right if it is able to do so (and will otherwise do nothing).
-// For each group, you need to find the minimum number of instructions required so that every robot is in a shelter at the same time. 
+// For each group, you need to find the minimum number of instructions required so that every robot is in a shelter at the same time.
 // Robots don't all need to enter the shelter at the same time; robots can wait in shelters while other robots in the group finish their journey.
 // However, robots still follow instructions while in a shelter; if a robot is in a shelter but receives an instruction it can follow, it will leave the shelter, and will need to be instructed to return to it.
-// Using broadcast mode, the group of robots in the first region of the above example can be moved into shelters after only 21 instructions. 
+// Using broadcast mode, the group of robots in the first region of the above example can be moved into shelters after only 21 instructions.
 // One way to achieve this is via RRRRDLLLLDDDDRRUURRDD:
 
 // Initial state:
@@ -282,12 +282,12 @@ const INPUT_PATH: &str = formatcp!(".{0}input{0}day_10", MAIN_SEPARATOR);
 // #.#####.#.#.#.#.#.#
 // #....@#...#@#...#@#
 // ###################
-// In the second region of the example, the fewest instructions required to place all four robots in shelters is 16; 
+// In the second region of the example, the fewest instructions required to place all four robots in shelters is 16;
 // one way to do this is by broadcasting the instruction sequence DDRRRRDDLLDRDRRR.
-// In the third region of the example, the fewest instructions required to place all three robots in shelters is 34; 
+// In the third region of the example, the fewest instructions required to place all three robots in shelters is 34;
 // one way to do this is by broadcasting the instruction sequence RRRLDLLDDDDRRDDRRRRUULLLUURRRRDDDD.
 // Using broadcast mode, for each region, determine the minimum number of instructions required to move every robot in that region into its own shelter. What do you get if you multiply these values together?
-// Answer: 
+// Answer:
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 enum MapEntity {
@@ -553,14 +553,12 @@ impl BroadcastBoard {
 
         for direction in directions {
             let mut ordered_positions = positions.to_vec();
-            ordered_positions.sort_by_key(|position| {
-                match (direction.x, direction.y) {
-                    (1, 0) => -position.x,
-                    (-1, 0) => position.x,
-                    (0, 1) => -position.y,
-                    (0, -1) => position.y,
-                    _ => unreachable!(),
-                }
+            ordered_positions.sort_by_key(|position| match (direction.x, direction.y) {
+                (1, 0) => -position.x,
+                (-1, 0) => position.x,
+                (0, 1) => -position.y,
+                (0, -1) => position.y,
+                _ => unreachable!(),
             });
 
             let mut occupied: HashSet<Position> = positions.iter().cloned().collect();
@@ -610,7 +608,12 @@ fn minimum_broadcast_instructions(map: &Map) -> Option<usize> {
 
     astar(
         &initial_positions,
-        |positions| board.broadcast_moves(positions).into_iter().map(|next| (next, 1)),
+        |positions| {
+            board
+                .broadcast_moves(positions)
+                .into_iter()
+                .map(|next| (next, 1))
+        },
         |positions| {
             positions
                 .iter()
@@ -665,8 +668,7 @@ mod tests {
 
     use crate::{
         day_10::{
-            Map, MapEntity, minimum_broadcast_instructions, next_possitions,
-            parse_to_map_entities,
+            Map, MapEntity, minimum_broadcast_instructions, next_possitions, parse_to_map_entities,
         },
         util::Position,
     };
@@ -731,11 +733,7 @@ mod tests {
         ];
 
         for (rows, expected) in examples {
-            let map = Map::from(
-                rows.into_iter()
-                    .map(str::to_string)
-                    .collect::<Vec<_>>(),
-            );
+            let map = Map::from(rows.into_iter().map(str::to_string).collect::<Vec<_>>());
             assert_eq!(minimum_broadcast_instructions(&map), Some(expected));
         }
     }
