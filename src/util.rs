@@ -1,6 +1,7 @@
 use std::fs::File;
 use std::io;
 use std::io::{BufRead, Read};
+use std::ops::{Add, Sub};
 use std::path::Path;
 
 fn read_lines<P>(filename: P) -> io::Result<io::Lines<io::BufReader<File>>>
@@ -41,10 +42,59 @@ pub fn read_input_into_string_vec(path: &str) -> Vec<String> {
     result
 }
 
+pub const UNIT_LEFT: Position = Position { x: -1, y: 0 };
+pub const UNIT_RIGHT: Position = Position { x: 1, y: 0 };
+pub const UNIT_UP: Position = Position { x: 0, y: -1 };
+pub const UNIT_DOWN: Position = Position { x: 0, y: 1 };
+
 #[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub struct Position {
     pub x: isize,
     pub y: isize,
+}
+
+impl Add for Position {
+    type Output = Self;
+
+    fn add(self, rhs: Self) -> Self::Output {
+        Self::Output {
+            x: self.x + rhs.x,
+            y: self.y + rhs.y,
+        }
+    }
+}
+
+impl Add for &Position {
+    type Output = Position;
+
+    fn add(self, rhs: &Position) -> Self::Output {
+        Self::Output {
+            x: self.x + rhs.x,
+            y: self.y + rhs.y,
+        }
+    }
+}
+
+impl Sub for Position {
+    type Output = Self;
+
+    fn sub(self, rhs: Self) -> Self::Output {
+        Self::Output {
+            x: self.x - rhs.x,
+            y: self.y - rhs.x,
+        }
+    }
+}
+
+impl Sub for &Position {
+    type Output = Position;
+
+    fn sub(self, rhs: &Position) -> Self::Output {
+        Self::Output {
+            x: self.x - rhs.x,
+            y: self.y - rhs.x,
+        }
+    }
 }
 
 const X: Position = Position { x: 1, y: 0 };

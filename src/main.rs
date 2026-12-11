@@ -56,7 +56,7 @@ fn main() {
     // println!("{}", day_10::DayTen::solve_daily_basic_task());
     // println!("{}", day_10::DayTen::solve_daily_extended_task());
 
-    println!("Day 11");
-    println!("{}", day_11::DayEleven::solve_daily_basic_task());
-    println!("{}", day_11::DayEleven::solve_daily_extended_task());
+    // println!("Day 11");
+    // println!("{}", day_11::DayEleven::solve_daily_basic_task());
+    // println!("{}", day_11::DayEleven::solve_daily_extended_task());
 }

@@ -279,8 +279,8 @@ impl day::Day for DayEleven {
 #[cfg(test)]
 mod tests {
     use crate::day_11::{
-        SolutionRange, inverse_range, solve_backwards, solve_backwards_count,
-        solve_for_index, solve_term,
+        SolutionRange, inverse_range, solve_backwards, solve_backwards_count, solve_for_index,
+        solve_term,
     };
 
     use super::{Condition, Instruction, parse_condition, parse_instruction};
@@ -342,7 +342,6 @@ mod tests {
         assert_eq!(448, solve_term(400, "acc = acc + 48 if acc < 460"));
         assert_eq!(109, solve_term(2000, "acc = 2109 - acc if acc > 1055"));
     }
-
 
     #[test]
     fn test_inverse_range() {
